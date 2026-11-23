@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Star, MapPin, Search, X } from 'lucide-react';
 
 const ACCENT = '#E87008';
 const BG_COLOR = '#12161A';
-const INACTIVE_COLOR = '#9CA3AF';
+const NAV_COLOR = '#9CA3AF';
 
 /* ── Glasses Icon (Anteojos) ── */
 function GlassesIcon({ size = 20, color = 'currentColor', strokeWidth = 2 }) {
@@ -29,7 +29,6 @@ function GlassesIcon({ size = 20, color = 'currentColor', strokeWidth = 2 }) {
 }
 
 export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} }) {
-  const [activeItem, setActiveItem] = useState('productos');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchInputRef = useRef(null);
 
@@ -42,42 +41,12 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
     }
   };
 
-  // Scroll spy to highlight active section on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isSearchOpen) return;
-
-      const windowHeight = window.innerHeight;
-      const sections = [
-        { id: 'ubicacion', selector: '#ubicacion, #contacto' },
-        { id: 'nosotros', selector: '#experiencia, #marcas' },
-        { id: 'productos', selector: '#productos, #menu' },
-      ];
-
-      for (const sec of sections) {
-        const el = document.querySelector(sec.selector);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= windowHeight * 0.45 && rect.bottom >= windowHeight * 0.15) {
-            setActiveItem(sec.id);
-            return;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isSearchOpen]);
-
   const handleItemClick = (e, item) => {
     e.preventDefault();
 
     if (item.id === 'buscar') {
       const nextOpen = !isSearchOpen;
       setIsSearchOpen(nextOpen);
-      setActiveItem('buscar');
 
       if (nextOpen) {
         scrollToSection('#productos');
@@ -90,15 +59,11 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
 
     // Normal nav item
     setIsSearchOpen(false);
-    setActiveItem(item.id);
     scrollToSection(item.href);
   };
 
   const closeSearch = () => {
     setIsSearchOpen(false);
-    if (activeItem === 'buscar') {
-      setActiveItem('productos');
-    }
   };
 
   const navItems = [
@@ -254,9 +219,6 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
         }}
       >
         {navItems.map((item) => {
-          const isActive = activeItem === item.id || (item.id === 'buscar' && isSearchOpen);
-          const color = isActive ? ACCENT : INACTIVE_COLOR;
-
           return (
             <a
               key={item.id}
@@ -275,7 +237,7 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
                 cursor: 'pointer',
                 gap: '3px',
                 position: 'relative',
-                color: color,
+                color: NAV_COLOR,
                 padding: '4px 0',
                 outline: 'none',
                 WebkitTapHighlightColor: 'transparent',
@@ -290,7 +252,7 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
                   justifyContent: 'center',
                 }}
               >
-                {item.icon(color)}
+                {item.icon(NAV_COLOR)}
               </div>
 
               {/* Label */}
@@ -298,10 +260,11 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
                 style={{
                   fontSize: '0.66rem',
                   fontFamily: "'Inter', sans-serif",
-                  fontWeight: isActive ? 700 : 500,
+                  fontWeight: 500,
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
                   lineHeight: 1.1,
+                  color: NAV_COLOR,
                 }}
               >
                 {item.label}
@@ -322,6 +285,10 @@ export default function BottomNav({ searchQuery = '', setSearchQuery = () => {} 
           box-shadow: none !important;
           -webkit-tap-highlight-color: transparent !important;
           background: transparent !important;
+          color: #9CA3AF !important;
+        }
+        .mobile-bottom-nav a svg {
+          stroke: #9CA3AF !important;
         }
         .mobile-bottom-nav a::before,
         .mobile-bottom-nav a::after {
