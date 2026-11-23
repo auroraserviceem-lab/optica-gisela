@@ -26,7 +26,8 @@ const contactItems = [
 
 export default function Contacto() {
   return (
-    <section id="contacto" style={{ background: '#12161A', padding: '6rem 1.5rem', overflow: 'hidden' }}>
+    <section id="contacto" style={{ background: '#12161A', padding: '6rem 1.5rem', overflow: 'hidden', position: 'relative', scrollMarginTop: '70px' }}>
+      <div id="ubicacion" style={{ position: 'absolute', top: 0, left: 0, width: '1px', height: '1px', pointerEvents: 'none', scrollMarginTop: '70px' }} />
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Title */}
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>

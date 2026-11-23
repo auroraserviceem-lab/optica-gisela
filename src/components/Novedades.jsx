@@ -1,241 +1,135 @@
-import React, { useState } from 'react';
-import { Calendar } from 'lucide-react';
+import React from 'react';
 
-const ACCENT = '#FFFFFF';
+const ACCENT = '#E87008';
 
-const placeholderEvents = [
+const novedadesImages = [
   {
     id: 1,
-    title: 'TEQUEÑOS',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'El clásico venezolano que no puede faltar. Queso derretido en masa crujiente, disponible toda la semana.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820041/catatumbo.beerfood_2021-07-23_CRrqPaghvlq_0_dhhx7t.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
+    url: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795415885/773338972_18426345136197629_898781192590856258_n_ipjspg.jpg',
+    alt: 'Novedades Óptica Gisela - Consejos de salud visual 1',
   },
   {
     id: 2,
-    title: 'POLLO KENTUCKY',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'Pollo crujiente al mejor estilo, perfecto para disfrutar con buena música y amigos.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820041/catatumbo.beerfood_2021-10-02_CUixhDerBq8_0_dsvmgf.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
+    url: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795415891/778624908_18427807696197629_7283409787979992105_n_sjiaqa.jpg',
+    alt: 'Novedades Óptica Gisela - Consejos de salud visual 2',
   },
   {
     id: 3,
-    title: 'HAMBURGUESA MIXTA',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'Carne seleccionada, queso derretido y los mejores ingredientes. Una burger que habla por sí sola.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820042/catatumbo.beerfood_2021-08-07_CSR56lLrImv_0_porqqq.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
+    url: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795415897/778486047_18427709572197629_7752777372110061245_n_sbfeap.jpg',
+    alt: 'Novedades Óptica Gisela - Consejos de salud visual 3',
   },
   {
     id: 4,
-    title: 'TABLA CATATUMBO HOT',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'La tabla ideal para compartir. Picante, abundante y perfecta para una noche con amigos.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820042/catatumbo.beerfood_2021-08-23_CS7iDROrKYF_0_wgerbv.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
+    url: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795415895/749714274_18421692847197629_2491825865196964421_n_oamnoc.jpg',
+    alt: 'Novedades Óptica Gisela - Consejos de salud visual 4',
   },
   {
     id: 5,
-    title: 'PATACONES',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'Plátano frito crujiente al mejor estilo venezolano. Disponible toda la semana.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820042/catatumbo.beerfood_2021-09-15_CT182wTLp40_0_vgiq0g.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
-  },
-  {
-    id: 6,
-    title: 'AREPA',
-    subtitle: 'PROMOCIÓN',
-    date: 'Disponible toda la semana',
-    description: 'Arepa rellena con los sabores de Venezuela. Fresca, abundante y llena de identidad.',
-    img: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1783820043/catatumbo.beerfood_2021-09-17_CT7irhyL9l9_0_g3s7id.jpg',
-    badge: 'PROMOCIÓN',
-    aspectRatio: '1/1',
+    url: 'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795415894/750598596_18421692856197629_4746371772840388285_n_feogld.jpg',
+    alt: 'Novedades Óptica Gisela - Consejos de salud visual 5',
   },
 ];
 
-function EventCard({ event }) {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: '#111111',
-        borderRadius: '18px',
-        overflow: 'hidden',
-        border: `1px solid rgba(255,255,255,0.15)`,
-        transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-        transform: hovered ? 'translateY(-8px) scale(1.01)' : 'translateY(0) scale(1)',
-        boxShadow: hovered
-          ? `0 20px 50px rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.15)`
-          : '0 4px 20px rgba(0,0,0,0.35)',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        cursor: 'pointer',
-      }}
-    >
-      {/* Visual Container for Flyer */}
-      <div style={{
-        width: '100%',
-        aspectRatio: '1/1',
-        background: 'transparent',
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
-        borderBottom: `1px solid rgba(255,255,255,0.1)`,
-      }}>
-        <img
-          src={event.img}
-          alt={`${event.title} - Óptica Gisela Santa Fe`}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-            transition: 'transform 0.5s ease',
-            transform: hovered ? 'scale(1.03)' : 'scale(1)',
-          }}
-        />
-
-        {/* Badge */}
-        <div style={{
-          position: 'absolute', top: '12px', right: '12px',
-          background: 'rgba(26,26,26,0.85)',
-          backdropFilter: 'blur(6px)',
-          border: `1px solid rgba(255,255,255,0.25)`,
-          borderRadius: '6px',
-          padding: '4px 10px',
-          color: ACCENT,
-          fontSize: '0.65rem',
-          fontWeight: 700,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          zIndex: 3,
-        }}>
-          {event.badge}
-        </div>
-      </div>
-
-      {/* Info Content */}
-      <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1, textAlign: 'center', alignItems: 'center' }}>
-        <p style={{
-          color: ACCENT, fontSize: '0.75rem',
-          letterSpacing: '0.15em', fontWeight: 600,
-          textTransform: 'uppercase', marginBottom: '0.4rem',
-        }}>
-          {event.subtitle}
-        </p>
-        <h3 className="font-serif" style={{
-          fontSize: '1.3rem', fontWeight: 700,
-          color: '#ffffff', textTransform: 'uppercase',
-          letterSpacing: '0.05em', marginBottom: '0.8rem',
-        }}>
-          {event.title}
-        </h3>
-
-        {/* Date Row */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
-          color: '#ffffff', fontSize: '0.72rem', fontWeight: 600,
-          background: 'rgba(255,255,255,0.05)',
-          padding: '0.4rem 0.8rem', borderRadius: '20px',
-          marginBottom: '1rem', border: '1px solid rgba(255,255,255,0.08)',
-          whiteSpace: 'nowrap',
-        }}>
-          <Calendar size={14} style={{ color: ACCENT }} />
-          <span>{event.date}</span>
-        </div>
-
-        {event.price && (
-          <span style={{
-            color: ACCENT,
-            fontSize: '1.25rem',
-            fontWeight: 700,
-            fontFamily: "'Playfair Display', serif",
-            marginBottom: '0.8rem',
-            display: 'block',
-          }}>
-            {event.price}
-          </span>
-        )}
-
-        <p style={{
-          color: '#9ca3af', fontSize: '0.85rem',
-          lineHeight: 1.6, flexGrow: 1, margin: 0, textAlign: 'center',
-        }}>
-          {event.description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function Novedades() {
   return (
-    <section id="novedades" style={{
-      background: 'linear-gradient(180deg, #0F0E0D 0%, #0a0a0a 100%)',
-      padding: '6rem 1.5rem',
-      position: 'relative',
-    }}>
+    <section
+      id="novedades"
+      style={{
+        background: '#12161A',
+        padding: '6rem 1.5rem',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '3.5rem' }}>
-          {/* Small Label with Underline */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1.2rem' }}>
-            <p style={{
-              color: ACCENT, fontSize: '1.2rem',
-              letterSpacing: '0.3em', fontWeight: 600,
-              textTransform: 'uppercase', marginBottom: '0.4rem',
-            }}>
-              ✦ NO TE LO PIERDAS ✦
-            </p>
-            <div style={{ width: '40px', height: '2px', background: ACCENT, margin: '0 auto', borderRadius: '1px' }} />
-          </div>
-
-          <h2 className="section-title" style={{ display: 'inline-block', marginBottom: '1rem' }}>
-            Últimas Novedades
+        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+          <p
+            style={{
+              color: ACCENT,
+              fontSize: '0.75rem',
+              letterSpacing: '0.3em',
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              marginBottom: '0.8rem',
+            }}
+          >
+            ❖ SALUD VISUAL & CONSEJOS ❖
+          </p>
+          <h2
+            className="section-title gold-underline"
+            style={{ display: 'inline-block', paddingBottom: '0.9rem', marginBottom: '1.2rem' }}
+          >
+            Novedades para tu visión
           </h2>
-          <p className="section-subtitle" style={{ margin: '1rem auto 0' }}>
-            Enterate de nuestros eventos, música en vivo y promociones especiales
+          <p
+            className="section-subtitle"
+            style={{
+              color: '#FFFFFF',
+              maxWidth: '780px',
+              margin: '0 auto',
+              lineHeight: 1.7,
+            }}
+          >
+            Consejos y novedades de Óptica Gisela para cuidar tus ojos. Cómo funcionan los lentes polarizados, qué señales de alerta tener en cuenta en los chicos y cómo prevenir la miopía. Pasá por la óptica y consultá sin compromiso
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="novedades-grid" style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: '1.6rem',
-          marginBottom: '1rem',
-        }}>
-          {placeholderEvents.map(event => (
-            <EventCard key={event.id} event={event} />
+        {/* Single column stack (una debajo de la otra, orden 1 a 5) */}
+        <div className="novedades-single-column">
+          {novedadesImages.map((item) => (
+            <div
+              key={item.id}
+              className="novedades-card-item"
+            >
+              <img
+                src={item.url}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="novedades-full-img"
+              />
+            </div>
           ))}
         </div>
       </div>
 
+      {/* Scoped Styles for Single Column Flow */}
       <style>{`
-        @media (max-width: 960px) {
-          .novedades-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        .novedades-single-column {
+          display: flex;
+          flex-direction: column;
+          gap: 2.2rem;
+          max-width: 680px;
+          margin: 0 auto;
+          width: 100%;
         }
-        @media (max-width: 580px) {
-          .novedades-grid { grid-template-columns: 1fr !important; }
+
+        .novedades-card-item {
+          position: relative;
+          width: 100%;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+          outline: none;
+          background: transparent;
+          line-height: 0;
+        }
+
+        .novedades-full-img {
+          width: 100% !important;
+          height: auto !important;
+          display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          object-fit: unset !important;
+        }
+
+        @media (max-width: 640px) {
+          .novedades-single-column {
+            gap: 1.5rem;
+          }
         }
       `}</style>
     </section>

@@ -5,8 +5,10 @@ import NuestraHistoria from './components/NuestraHistoria';
 import MenuDestacado from './components/MenuDestacado';
 import Reviews from './components/Reviews';
 import Experiencia from './components/Experiencia';
+import Novedades from './components/Novedades';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
+import BottomNav from './components/BottomNav';
 
 import { FloatingWhatsApp, ReservationModal } from './components/UI';
 
@@ -32,10 +34,17 @@ export default function App() {
           setSearchQuery={setSearchQuery}
         />
         <Experiencia />
+        <Novedades />
         <Reviews />
         <Contacto onReserve={() => setModalOpen(true)} />
       </main>
       <Footer />
+
+      {/* Mobile fixed bottom navigation (< 768px) */}
+      <BottomNav
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
 
       {/* Global floating elements */}
       <FloatingWhatsApp />

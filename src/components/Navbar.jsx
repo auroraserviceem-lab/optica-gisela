@@ -322,11 +322,11 @@ export default function Navbar({
            }}>
         <button
           type="button"
+          className="mobile-menu-search-btn gold-pill-btn"
           onClick={() => {
             setMenuOpen(false);
             handleSearchToggle();
           }}
-          className="gold-pill-btn"
           style={{
             backgroundColor: 'transparent',
             border: `1.5px solid ${ACCENT}`,
@@ -397,6 +397,14 @@ export default function Navbar({
         }
         @media (min-width: 841px) {
           .mobile-menu { display: none !important; }
+        }
+        @media (max-width: 767px) {
+          #navbar-search-btn {
+            display: none !important;
+          }
+          .mobile-menu-search-btn {
+            display: none !important;
+          }
         }
         @media (max-width: 540px) {
           #navbar > div:first-child {

@@ -32,81 +32,75 @@ function useNearViewport(ref, rootMargin = '300px 0px') {
 
 const originalDishes = [
   {
-    id: 'black-red',
-    name: 'Black & Red',
+    id: 'blox-azul-espejado',
+    name: 'BLOX Azul Espejado Polarizado',
     price: '',
     tag: 'Diseño',
-    categories: ['recetados', 'clip-on'],
-    description: 'Armazón negro con detalles rojos en las patillas, de estilo moderno y llamativo.',
+    categories: ['sol', 'recetados'],
+    description: 'Armazón azul mate deportivo con detalles naranjas y lentes espejados azules.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791568653/5_ek6eve.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791568652/8_lqmy5d.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791568649/6_sd4enp.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416594/gisela_1_qxujzi.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416595/gisela_2_ciib8r.png'
     ]
   },
   {
-    id: 'blue-orange',
-    name: 'Blue Orange',
+    id: 'blox-aviador-dorado',
+    name: 'BLOX Aviador Dorado Polarizado',
     price: '',
     tag: 'Diseño',
-    categories: ['recetados', 'clip-on'],
-    description: 'Armazón geométrico en azul petróleo con detalles naranja y patillas estampadas. Un diseño original, colorido y moderno para destacar tu estilo.',
+    categories: ['sol', 'recetados'],
+    description: 'Armazón aviador dorado de puente doble con lentes marrones cálidos.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791575206/11_exsxh1.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791575206/7_w0tzfu.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791575206/10_fwqzpy.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416787/gisela_2_uu709o.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416788/OK_daadud.png'
     ]
   },
   {
-    id: 'black-gold',
-    name: 'Black Gold',
+    id: 'vivgafas-aviador-dorado',
+    name: 'VIVGAFAS Aviador Dorado Espejado',
     price: '',
     tag: 'Diseño',
     categories: ['recetados', 'sol'],
-    description: 'Armazón rectangular en negro y carey oscuro con detalles dorados. Un diseño clásico, elegante y sofisticado.',
+    description: 'Armazón aviador de metal dorado con lentes espejados grises modernos.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791571143/34_lvtnot.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791571143/29_cqsmzq.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791571143/33_pxoo4t.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416973/gisela_4_mck2ks.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795416975/gisela_4.0_vxbsga.png'
     ]
   },
   {
-    id: 'green-contrast',
-    name: 'Green Contrast',
+    id: 'blox-aviador-negro-degrade',
+    name: 'BLOX Aviador Negro Degradé',
     price: '',
     tag: 'Diseño',
-    categories: ['clip-on', 'sol'],
-    description: 'Armazón geométrico en tono ámbar translúcido con detalles verde neón y patillas estampadas. Un diseño audaz, moderno y lleno de personalidad.',
+    categories: ['sol', 'recetados'],
+    description: 'Armazón aviador de metal negro mate con lentes marrones degradados.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570539/12_ekleha.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570538/15_i0hqwj.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570537/14_wva2un.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417478/gisela_3_ol2nw2.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417487/gisela_O_udxfk5.png'
     ]
   },
   {
-    id: 'gray-leopard',
-    name: 'Gray Leopard',
+    id: 'blox-aviador-verde-oscuro',
+    name: 'BLOX Aviador Verde Oscuro',
     price: '',
     tag: 'Diseño',
-    categories: ['recetados'],
-    description: 'Armazón rectangular en gris translúcido con detalles estilo animal print. Un diseño moderno, elegante y con mucha personalidad.',
+    categories: ['sol', 'recetados'],
+    description: 'Armazón aviador de metal negro con lentes verdes oscuros clásicos.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570737/24_uxcnv9.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570737/23_oujqi8.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570736/21_dm9zfz.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417681/gisela_5_t2up2k.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417683/gisela_5._2_uju5u3.png'
     ]
   },
   {
-    id: 'green-crystal',
-    name: 'Green Crystal',
+    id: 'blox-rectangular-negro-dorado',
+    name: 'BLOX Rectangular Negro y Dorado',
     price: '',
     tag: 'Diseño',
-    categories: ['recetados', 'clip-on'],
-    description: 'Armazón rectangular translúcido en tonos verde y gris, con un diseño moderno, elegante y versátil.',
+    categories: ['sol', 'recetados'],
+    description: 'Armazón rectangular negro mate con detalles dorados y lentes degradé.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570953/30_vcai8f.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570952/31_hpkij1.jpg',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570952/32_cg3dof.jpg'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417820/gisela_6_e4rhvh.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417820/EAFWF_uxxnko.png'
     ]
   }
 ];
@@ -118,7 +112,7 @@ const fullCatalogModels = [
     price: '',
     tag: 'Diseño',
     categories: ['sol', 'recetados'],
-    description: 'Armazón geométrico translúcido con reflejos iridiscentes, un diseño moderno, elegante y llamativo.',
+    description: 'Armazón geométrico translúcido con reflejos iridiscentes y estilo moderno.',
     images: [
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570275/16_waapuv.jpg',
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791570274/13_y3otk4.jpg',
@@ -131,7 +125,7 @@ const fullCatalogModels = [
     price: '',
     tag: 'Diseño',
     categories: ['sol'],
-    description: 'Armazón grande en tono marrón carey, con un diseño elegante, moderno y sofisticado.',
+    description: 'Armazón grande en tono marrón carey con diseño sofisticado.',
     images: [
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791571667/28_zjlbf5.jpg',
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1791571667/27_bmuron.jpg',
@@ -729,7 +723,8 @@ export default function MenuDestacado({
     : categoryBaseModels;
 
   return (
-    <section id="menu" style={{ background: '#0F1316', padding: '7rem 1.5rem', position: 'relative', overflow: 'hidden' }}>
+    <section id="menu" style={{ background: '#0F1316', padding: '7rem 1.5rem', position: 'relative', overflow: 'hidden', scrollMarginTop: '70px' }}>
+      <div id="productos" style={{ position: 'absolute', top: 0, left: 0, width: '1px', height: '1px', pointerEvents: 'none', scrollMarginTop: '70px' }} />
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
           <p style={{ color: ACCENT, fontSize: '0.7rem', letterSpacing: '0.3em', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.8rem' }}>

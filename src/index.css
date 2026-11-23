@@ -188,4 +188,22 @@ body {
   box-shadow: 0 6px 20px rgba(232, 112, 8, 0.4) !important;
 }
 
+/* ─── Mobile Bottom Navigation (< 768px) ─── */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 64px !important;
+  }
+  #floating-whatsapp {
+    bottom: 5.25rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-bottom-nav,
+  .mobile-bottom-search-drawer {
+    display: none !important;
+  }
+}
+
+
 
