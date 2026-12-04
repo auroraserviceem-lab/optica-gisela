@@ -99,8 +99,8 @@ const originalDishes = [
     categories: ['sol', 'recetados'],
     description: 'Armazón rectangular negro mate con detalles dorados y lentes degradé.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417820/gisela_6_e4rhvh.png',
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1795417820/EAFWF_uxxnko.png'
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352201/1_hso6py.png',
+      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352200/2_toeywd.png'
     ]
   }
 ];
