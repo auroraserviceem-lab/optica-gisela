@@ -93,11 +93,11 @@ const originalDishes = [
   },
   {
     id: 'blox-rectangular-negro-dorado',
-    name: 'BLOX Rectangular Negro y Dorado',
+    name: 'Isabel MH045 Cat-Eye Transparente Dorado',
     price: '',
     tag: 'Diseño',
     categories: ['sol', 'recetados'],
-    description: 'Armazón rectangular negro mate con detalles dorados y lentes degradé.',
+    description: 'Lentes de sol estilo cat-eye con armazón transparente y detalles dorados en el frente. Lentes oscuros de buena cobertura, para un look elegante y moderno. Modelo MH045, medida 54-16-142.',
     images: [
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352201/1_hso6py.png',
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352200/2_toeywd.png'
