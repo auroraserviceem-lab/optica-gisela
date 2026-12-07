@@ -6,6 +6,7 @@ import MenuDestacado from './components/MenuDestacado';
 import Reviews from './components/Reviews';
 import Experiencia from './components/Experiencia';
 import Novedades from './components/Novedades';
+import UltimosModelos from './components/UltimosModelos';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
 import BottomNav from './components/BottomNav';
@@ -35,6 +36,7 @@ export default function App() {
         />
         <Experiencia />
         <Novedades />
+        <UltimosModelos />
         <Reviews />
         <Contacto onReserve={() => setModalOpen(true)} />
       </main>
