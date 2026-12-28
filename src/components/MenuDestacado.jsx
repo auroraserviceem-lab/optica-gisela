@@ -99,7 +99,7 @@ const originalDishes = [
     categories: ['sol', 'recetados'],
     description: 'Lentes de sol estilo cat-eye con armazón transparente y detalles dorados en el frente. Lentes oscuros de buena cobertura, para un look elegante y moderno. Modelo MH045, medida 54-16-142.',
     images: [
-      'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352201/1_hso6py.png',
+      '/images/isabel-cat-eye-transparente-dorado.jpg',
       'https://res.cloudinary.com/dkc39tw6r/image/upload/v1796352200/2_toeywd.png'
     ]
   }
