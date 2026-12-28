@@ -93,7 +93,7 @@ const originalDishes = [
   },
   {
     id: 'blox-rectangular-negro-dorado',
-    name: 'Isabel MH045 Cat-Eye Transparente Dorado',
+    name: 'Isabel Cat-Eye Transparente Dorado',
     price: '',
     tag: 'Diseño',
     categories: ['sol', 'recetados'],
